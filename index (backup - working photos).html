@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>História e Evolução da Informática</title>
+    <style>
+        /* CSS: Estilização e Design */
+        :root {
+            --primary: #2563eb;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .intro {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .intro h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Controles do JavaScript */
+        .controls {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            background-color: var(--card-bg);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 0.5rem 1.5rem;
+            margin: 0.2rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover, .btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Grid dos Personagens */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-body h3 {
+            color: var(--dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .card-body span {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: bold;
+            margin-bottom: 0.75rem;
+            display: inline-block;
+        }
+
+        .card-body p {
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--dark);
+            color: white;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>A História da Informática</h1>
+        <p>Os pioneiros e pioneiras que moldaram o mundo digital</p>
+    </header>
+
+    <div class="container">
+        
+        <section class="intro">
+            <h2>A Evolução da Computação</h2>
+            <p>
+                A história da informática não é feita apenas de máquinas, mas de mentes brilhantes. 
+                Desde os primeiros conceitos matemáticos e mecânicos até a era dos computadores modernos 
+                e da internet, homens e mulheres trabalharam juntos para revolucionar a forma como 
+                processamos informações.
+            </p>
+        </section>
+
+        <div class="controls">
+            <button class="btn active" onclick="filtrar('todos')">Todos</button>
+            <button class="btn" onclick="filtrar('mulheres')">Mulheres Pioneiras</button>
+            <button class="btn" onclick="filtrar('homens')">Homens Pioneiros</button>
+        </div>
+
+        <div class="grid" id="personagens-container">
+            </div>
+
+    </div>
+
+    <footer>
+        <p>Trabalho sobre a História da Informática &copy; 2026</p>
+    </footer>
+
+    <script>
+        // JAVASCRIPT: Dados dos Personagens Históricos
+        const pessoas = [
+            {
+                nome: "Ada Lovelace",
+                genero: "mulheres",
+                titulo: "A Primeira Programadora da História",
+                imagem: "https://upload.wikimedia.org/wikipedia/commons/a/a4/Ada_Lovelace_portrait.jpg",
+                descricao: "Escreveu o primeiro algoritmo para ser processado por uma máquina (a Máquina Analítica de Babbage) no século XIX."
+            },
+            {
+                nome: "Alan Turing",
+                genero: "homens",
+                titulo: "O Pai da Ciência da Computação",
+                imagem: "https://upload.wikimedia.org/wikipedia/commons/c/ce/Alan_turing_header.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+                descricao: "Formalizou os conceitos de algoritmo e computação com a Máquina de Turing e desempenhou papel fundamental na Segunda Guerra Mundial."
+            },
+            {
+                nome: "Grace Hopper",
+                genero: "mulheres",
+                titulo: "Pioneira dos Compiladores e do COBOL",
+                imagem: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Commodore_Grace_M._Hopper%2C_USN_%28covered%29_head_and_shoulders_crop.jpg/960px-Commodore_Grace_M._Hopper%2C_USN_%28covered%29_head_and_shoulders_crop.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+                descricao: "Criou o primeiro compilador para uma linguagem de programação e popularizou o termo 'bug' na informática."
+            },
+            {
+                nome: "Charles Babbage",
+                genero: "homens",
+                titulo: "O Pai do Computador Mecânico",
+                imagem: "https://upload.wikimedia.org/wikipedia/commons/6/6b/Charles_Babbage_-_1860.jpg",
+                descricao: "Projetou a Máquina Diferencial e a Máquina Analítica, consideradas os primeiros conceitos de um computador genérico."
+            },
+            {
+                nome: "Margaret Hamilton",
+                genero: "mulheres",
+                titulo: "Diretora de Software da Missão Apollo",
+                imagem: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Margaret_Hamilton_1995.jpg/960px-Margaret_Hamilton_1995.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+                descricao: "Liderou a equipe que desenvolveu o software de navegação para o programa espacial Apollo da NASA e cunhou o termo 'Engenharia de Software'."
+            },
+            {
+                nome: "John von Neumann",
+                genero: "homens",
+                titulo: "Criador da Arquitetura de Computadores",
+                imagem: "https://upload.wikimedia.org/wikipedia/commons/5/5e/JohnvonNeumann-LosAlamos.gif?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+                descricao: "Desenvolveu a 'Arquitetura de Von Neumann', a estrutura básica utilizada até hoje em praticamente todos os computadores."
+            }
+        ];
+
+        // Função para renderizar os cards na tela
+        function renderizarCards(lista) {
+            const container = document.getElementById('personagens-container');
+            container.innerHTML = ''; // Limpa o container
+
+            lista.forEach(p => {
+                const cardHtml = `
+                    <div class="card">
+                        <img src="${p.imagem}" alt="Foto de ${p.nome}">
+                        <div class="card-body">
+                            <h3>${p.nome}</h3>
+                            <span>${p.titulo}</span>
+                            <p>${p.descricao}</p>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += cardHtml;
+            });
+        }
+
+        // Função para filtrar por categoria
+        function filtrar(categoria) {
+            // Atualiza o estado dos botões
+            const botoes = document.querySelectorAll('.btn');
+            botoes.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Filtra os dados
+            if (categoria === 'todos') {
+                renderizarCards(pessoas);
+            } else {
+                const filtrados = pessoas.filter(p => p.genero === categoria);
+                renderizarCards(filtrados);
+            }
+        }
+
+        // Inicializa a página mostrando todos os personagens
+        renderizarCards(pessoas);
+    </script>
+</body>
+</html>
